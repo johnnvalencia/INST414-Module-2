@@ -41,7 +41,6 @@ print("nodes:", G.number_of_nodes())
 print("edges:", G.number_of_edges())
 
 in_deg = dict(G.in_degree())
-bet = nx.betweenness_centrality(G, k=min(300, G.number_of_nodes()), seed=42)
 pr = nx.pagerank(G)
 
 top_pr = sorted(pr.items(), key = lambda x: x[1], reverse=True)[:10]
@@ -49,7 +48,6 @@ top_pr = sorted(pr.items(), key = lambda x: x[1], reverse=True)[:10]
 summary = pd.DataFrame({
     "user":[u for u, _ in top_pr],
     "in_degree": [in_deg.get(u, 0) for u, _ in top_pr],
-    "betweenness": [bet.get(u, 0) for u, _ in top_pr],
     "pagerank": [pr.get(u, 0) for u, _ in top_pr],
 })
 
